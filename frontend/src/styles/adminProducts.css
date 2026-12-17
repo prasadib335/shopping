@@ -5,7 +5,8 @@
 .admin-products {
     min-height: 100vh;
     padding: 32px;
-    background-color: #f5f6fa;
+    background-color: #f1f5f9;
+    color: #1e293b;
 }
 
 
@@ -16,8 +17,8 @@
 .admin-products h1 {
     margin: 0 0 8px;
     font-size: 28px;
-    font-weight: 600;
-    color: #1f2937;
+    font-weight: 700;
+    color: #0f172a;
 }
 
 
@@ -26,14 +27,14 @@
    ============================== */
 
 .admin-products-nav {
-    margin-bottom: 28px;
+    margin-bottom: 24px;
 }
 
 .admin-products-nav a {
     color: #2563eb;
     text-decoration: none;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .admin-products-nav a:hover {
@@ -48,9 +49,9 @@
 .admin-products-message {
     padding: 20px;
     background-color: white;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2e8f0;
     border-radius: 8px;
-    color: #6b7280;
+    color: #64748b;
 }
 
 .admin-products-error {
@@ -69,9 +70,10 @@
 
 .admin-products-table-container {
     background-color: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
     overflow-x: auto;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
 
@@ -85,23 +87,25 @@
 }
 
 .admin-products thead {
-    background-color: #f9fafb;
+    background-color: #f8fafc;
 }
 
 .admin-products th {
-    padding: 15px 18px;
+    padding: 14px 18px;
     text-align: left;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    color: #4b5563;
-    border-bottom: 1px solid #e5e7eb;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #64748b;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .admin-products td {
-    padding: 16px 18px;
+    padding: 14px 18px;
     font-size: 14px;
-    color: #374151;
-    border-bottom: 1px solid #f1f1f1;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
 }
 
 
@@ -110,7 +114,7 @@
    ============================== */
 
 .admin-products tbody tr:hover {
-    background-color: #f9fafb;
+    background-color: #f8fafc;
 }
 
 .admin-products tbody tr:last-child td {
@@ -123,8 +127,8 @@
    ============================== */
 
 .admin-products td:first-child {
-    font-weight: 500;
-    color: #111827;
+    font-weight: 600;
+    color: #0f172a;
 }
 
 
@@ -134,7 +138,8 @@
 
 .admin-products td:nth-child(3) {
     font-weight: 600;
-    color: #111827;
+    color: #0f172a;
+    font-variant-numeric: tabular-nums;
 }
 
 
@@ -143,19 +148,19 @@
    ============================== */
 
 .admin-products button {
-    padding: 7px 13px;
-    border-radius: 5px;
+    padding: 7px 14px;
+    border-radius: 6px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 
 /* Edit */
 
 .admin-products button:first-child {
-    color: #2563eb;
+    color: #1d4ed8;
     background-color: #eff6ff;
     border: 1px solid #bfdbfe;
 }
@@ -168,7 +173,7 @@
 /* Delete */
 
 .admin-products button:last-child {
-    color: #dc2626;
+    color: #b91c1c;
     background-color: #fef2f2;
     border: 1px solid #fecaca;
 }

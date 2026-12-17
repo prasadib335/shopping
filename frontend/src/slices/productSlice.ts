@@ -4,6 +4,7 @@ import type { ProductState } from "../types/Product";
 
 import {
     createProduct,
+    deleteProduct,
     fetchProductById,
     fetchProducts,
     updateProduct
@@ -178,6 +179,34 @@ const productSlice = createSlice({
                 state.error = "Unable to update product.";
 
             });
+
+            builder
+
+                .addCase(deleteProduct.pending, (state) => {
+
+                    state.loading = true;
+
+                    state.error = null;
+
+                })
+
+                .addCase(deleteProduct.fulfilled, (state, action) => {
+
+                    state.products = state.products.filter(
+                        (product) => product.productId !== action.payload
+                    );
+
+                    state.loading = false;
+
+                })
+
+                .addCase(deleteProduct.rejected, (state) => {
+
+                    state.loading = false;
+
+                    state.error = "Unable to delete product.";
+
+                });
 
     }
 

@@ -8,7 +8,7 @@ public class UserRequestDto {
     private String role;
 
     public UserRequestDto() {
-
+        
     }
 
     public UserRequestDto(
