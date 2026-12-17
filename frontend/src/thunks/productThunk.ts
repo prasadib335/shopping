@@ -11,7 +11,8 @@ import {
     getProductById,
     getProducts,
     createProduct as createProductApi,
-    updateProduct as updateProductApi
+    updateProduct as updateProductApi,
+    deleteProductApi
 } from "../api/productApi";
 
 
@@ -69,6 +70,16 @@ export const updateProduct = createAsyncThunk<
             productData
         );
 
+    }
+);
+
+export const deleteProduct = createAsyncThunk<
+          number,
+          number
+>(
+    "product/deleteProduct",
+    async (productId: number) => {
+        return await deleteProductApi(productId);
     }
 );
 

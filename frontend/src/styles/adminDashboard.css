@@ -5,9 +5,9 @@
 .admin-dashboard {
     min-height: 100vh;
     display: flex;
-    background: #f5f7fb;
-    color: #1f2937;
-    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 
@@ -16,9 +16,9 @@
 ========================= */
 
 .admin-sidebar {
-    width: 240px;
+    width: 250px;
     min-height: 100vh;
-    background: #111827;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
     color: white;
     padding: 25px 18px;
 
@@ -28,12 +28,14 @@
 
 .admin-logo {
     padding: 0 12px 30px;
-    border-bottom: 1px solid #374151;
+    border-bottom: 1px solid #334155;
 }
 
 .admin-logo h2 {
     margin: 0;
     font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
 }
 
 
@@ -49,19 +51,24 @@
 .admin-nav a,
 .admin-sidebar-bottom a {
     text-decoration: none;
-    color: #9ca3af;
+    color: #94a3b8;
 
-    padding: 13px 14px;
+    padding: 12px 14px;
     border-radius: 8px;
 
-    transition: 0.2s;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .admin-nav a:hover,
-.admin-sidebar-bottom a:hover,
-.admin-nav a.active {
-    background: #374151;
+.admin-sidebar-bottom a:hover {
+    background: rgba(148, 163, 184, 0.12);
     color: white;
+}
+
+.admin-nav a.active {
+    background: rgba(59, 130, 246, 0.18);
+    color: white;
+    box-shadow: inset 3px 0 0 #3b82f6;
 }
 
 
@@ -102,12 +109,14 @@
 
 .admin-header h1 {
     margin: 0 0 6px;
-    font-size: 30px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
 }
 
 .admin-header p {
     margin: 0;
-    color: #6b7280;
+    color: #64748b;
 }
 
 
@@ -175,7 +184,8 @@
 
     gap: 18px;
 
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
 
@@ -185,9 +195,9 @@
     width: 50px;
     height: 50px;
 
-    border-radius: 10px;
+    border-radius: 12px;
 
-    background: #f3f4f6;
+    background: #eff6ff;
 
     display: flex;
     justify-content: center;
@@ -196,11 +206,23 @@
     font-size: 22px;
 }
 
+.stat-card:nth-child(2) .stat-icon {
+    background: #ecfdf5;
+}
+
+.stat-card:nth-child(3) .stat-icon {
+    background: #fff7ed;
+}
+
+.stat-card:nth-child(4) .stat-icon {
+    background: #faf5ff;
+}
+
 
 .stat-card p {
     margin: 0 0 5px;
 
-    color: #6b7280;
+    color: #64748b;
 
     font-size: 14px;
 }
@@ -209,6 +231,8 @@
     margin: 0 0 5px;
 
     font-size: 25px;
+    font-weight: 700;
+    color: #0f172a;
 }
 
 .positive {
@@ -233,11 +257,13 @@
 .dashboard-card {
     background: white;
 
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2e8f0;
 
     border-radius: 12px;
 
     padding: 22px;
+
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
 
@@ -296,19 +322,30 @@
 
     align-items: center;
 
-    padding: 15px 5px;
+    padding: 14px 8px;
 
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f1f5f9;
 
     font-size: 14px;
+    color: #334155;
+
+    transition: background-color 0.15s ease;
+}
+
+.table-row:hover {
+    background: #f8fafc;
 }
 
 .table-heading {
-    color: #6b7280;
+    color: #64748b;
 
     font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
 
-    font-weight: bold;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 
@@ -317,13 +354,14 @@
 .status {
     width: fit-content;
 
-    padding: 5px 9px;
+    padding: 4px 10px;
 
     border-radius: 20px;
 
     font-size: 11px;
 
     font-weight: 600;
+    text-transform: capitalize;
 }
 
 .delivered {
@@ -341,6 +379,16 @@
     color: #1e40af;
 }
 
+.shipped {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
 
 /* =========================
    QUICK ACTIONS
@@ -354,11 +402,12 @@
 .action-button {
     width: 100%;
 
-    border: 1px solid #e5e7eb;
+    border: 1px solid #e2e8f0;
 
     background: white;
+    color: #1e293b;
 
-    padding: 14px;
+    padding: 13px 14px;
 
     border-radius: 8px;
 
@@ -369,12 +418,14 @@
     cursor: pointer;
 
     font-size: 14px;
+    font-weight: 500;
 
-    transition: 0.2s;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .action-button:hover {
-    background: #f9fafb;
+    background: #f8fafc;
+    border-color: #3b82f6;
 
     transform: translateY(-1px);
 }

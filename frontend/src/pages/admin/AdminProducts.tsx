@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
 import type { AppDispatch, RootState } from "../../store";
-import { fetchProducts } from "../../thunks/productThunk";
+import { deleteProduct, fetchProducts } from "../../thunks/productThunk";
 import "../../styles/adminProducts.css";
 
 function AdminProducts() {
@@ -113,20 +113,26 @@ function AdminProducts() {
 
                                         {" "}
 
-                                        <button
+                                    <button
                                             type="button"
-                                            onClick={() =>
-                                                navigate(
-                                                    `/admin/products/${product.productId}/delete`
-                                                )
-                                            }
+                                            onClick={() => {
+
+                                                const isConfirmed = confirm(
+                                                    `Are you sure you want to delete ${product.productName}?`
+                                                );
+
+                                                if (isConfirmed) {
+                                                    dispatch(deleteProduct(product.productId));
+                                                }
+
+                                            }}
                                         >
                                             Delete
-                                        </button>
+                                    </button>
 
                                     </td>
 
-                                </tr>
+                                </tr>  
 
                             ))}
 

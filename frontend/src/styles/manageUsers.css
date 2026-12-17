@@ -5,7 +5,8 @@
 .manage-users {
     min-height: 100vh;
     padding: 32px;
-    background-color: #f5f6fa;
+    background-color: #f1f5f9;
+    color: #1e293b;
     box-sizing: border-box;
 }
 
@@ -26,37 +27,37 @@
     margin: 0 0 6px;
 
     font-size: 28px;
-    font-weight: 600;
+    font-weight: 700;
 
-    color: #1f2937;
+    color: #0f172a;
 }
 
 .manage-users .page-header p {
     margin: 0;
 
     font-size: 14px;
-    color: #6b7280;
+    color: #64748b;
 }
 
 .manage-users .page-header a {
     padding: 9px 15px;
 
-    border: 1px solid #d1d5db;
+    border: 1px solid #cbd5e1;
     border-radius: 6px;
 
     background-color: #ffffff;
 
-    color: #374151;
+    color: #334155;
     text-decoration: none;
 
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
 
     transition: background-color 0.2s ease;
 }
 
 .manage-users .page-header a:hover {
-    background-color: #f3f4f6;
+    background-color: #f1f5f9;
 }
 
 
@@ -100,24 +101,24 @@
 
     background-color: #ffffff;
 
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
 
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
 .manage-users .user-summary strong {
     margin-bottom: 6px;
 
     font-size: 26px;
-    font-weight: 600;
+    font-weight: 700;
 
-    color: #111827;
+    color: #0f172a;
 }
 
 .manage-users .user-summary span {
     font-size: 13px;
-    color: #6b7280;
+    color: #64748b;
 }
 
 
@@ -128,10 +129,12 @@
 .manage-users .users-card {
     background-color: #ffffff;
 
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
 
     overflow: hidden;
+
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 
 
@@ -146,7 +149,7 @@
 
     padding: 20px 22px;
 
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .manage-users .card-header h2 {
@@ -155,14 +158,14 @@
     font-size: 18px;
     font-weight: 600;
 
-    color: #1f2937;
+    color: #0f172a;
 }
 
 .manage-users .card-header p {
     margin: 0;
 
     font-size: 13px;
-    color: #6b7280;
+    color: #64748b;
 }
 
 
@@ -229,18 +232,20 @@
 ========================================= */
 
 .manage-users .user-heading {
-    background-color: #f9fafb;
+    background-color: #f8fafc;
 
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .manage-users .user-heading span {
-    padding: 15px 16px;
+    padding: 14px 16px;
 
     font-size: 12px;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
 
-    color: #4b5563;
+    color: #64748b;
 }
 
 
@@ -309,7 +314,7 @@
 ========================================= */
 
 .manage-users .user-row:not(.user-heading):hover {
-    background-color: #f9fafb;
+    background-color: #f8fafc;
 }
 
 
@@ -321,7 +326,7 @@
     display: inline-flex;
     align-items: center;
 
-    padding: 5px 10px;
+    padding: 4px 10px;
 
     border-radius: 20px;
 
@@ -342,9 +347,9 @@
 /* INACTIVE */
 
 .manage-users .status.inactive {
-    background-color: #f3f4f6;
+    background-color: #fee2e2;
 
-    color: #6b7280;
+    color: #b91c1c;
 }
 
 
@@ -367,10 +372,10 @@
 .manage-users .user-actions button {
     padding: 7px 12px;
 
-    border-radius: 5px;
+    border-radius: 6px;
 
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
 
     cursor: pointer;
 

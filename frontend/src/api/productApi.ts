@@ -6,7 +6,9 @@ export async function getProducts() : Promise<Products[]> {
       const response = await api.get<Products[]>(
           "/products"
       );
-
+    
+      console.log("Fetched products:", response.data);
+      console.log("Number of products fetched:", response.data.length);
       return response.data;
 }
 
@@ -36,4 +38,10 @@ export async function updateProduct( productId: number, productData: UpdateProdu
     const response = await api.put<Product>( `/products/${productId}`, productData ); 
 
      return response.data;
+}
+
+export async function deleteProductApi(productId: number): Promise<number> {
+    await api.delete(`/products/${productId}`);
+    
+    return productId;
 }
