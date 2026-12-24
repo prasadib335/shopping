@@ -38,33 +38,27 @@ function CartPage() {
     }, []);
 
 
-    // Increase quantity
-    async function handleIncrease(productId: number) {
+    // Increase quantity (cart updates optimistically in the slice; no refetch needed)
+    function handleIncrease(productId: number) {
 
-        await dispatch(
+        dispatch(
             addQuantity({
                 userId: 1,
                 productId: productId
             })
         );
-
-        // Fetch updated cart
-        await dispatch(fetchCart(1));
     }
 
 
-    // Decrease quantity
-    async function handleDecrease(productId: number) {
+    // Decrease quantity (cart updates optimistically in the slice; no refetch needed)
+    function handleDecrease(productId: number) {
 
-        await dispatch(
+        dispatch(
             removeQuantity({
                 userId: 1,
                 productId: productId
             })
         );
-
-        // Fetch updated cart
-        await dispatch(fetchCart(1));
     }
 
 

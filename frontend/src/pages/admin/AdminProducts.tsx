@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -6,18 +6,51 @@ import type { AppDispatch, RootState } from "../../store";
 import { deleteProduct, fetchProducts } from "../../thunks/productThunk";
 import "../../styles/adminProducts.css";
 
+const PAGE_SIZE = 10;
+
 function AdminProducts() {
 
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
+    const [pageNo, setPageNo] = useState(0);
+    const [retryCount, setRetryCount] = useState(0);
+    const sentinelRef = useRef<HTMLDivElement | null>(null);
 
-    const { products, loading, error } = useSelector(
+    const { products, page, loading, error } = useSelector(
         (state: RootState) => state.products
     );
 
     useEffect(() => {
-        dispatch(fetchProducts());
-    }, [dispatch]);
+        const request = dispatch(fetchProducts({
+            pageNo,
+            pageSize: PAGE_SIZE
+        }));
+
+        return () => request.abort();
+    }, [dispatch, pageNo, retryCount]);
+
+    const hasMore = page ? !page.last : false;
+
+    useEffect(() => {
+        const sentinel = sentinelRef.current;
+
+        if (!sentinel || !hasMore || loading || error || page?.number !== pageNo) {
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setPageNo((currentPage) => currentPage + 1);
+                }
+            },
+            { rootMargin: "200px" }
+        );
+
+        observer.observe(sentinel);
+
+        return () => observer.disconnect();
+    }, [error, hasMore, loading, page?.number, pageNo]);
 
     return (
         <main className="admin-products">
@@ -47,12 +80,20 @@ function AdminProducts() {
 
             {/* Error */}
             {error && (
-                <p
-                    className="admin-products-error"
-                    role="alert"
-                >
-                    {error}
-                </p>
+                <div className="admin-products-error" role="alert">
+                    <p>{error}</p>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            if (page && pageNo <= page.number) {
+                                setPageNo(0);
+                            }
+                            setRetryCount((count) => count + 1);
+                        }}
+                    >
+                        Try again
+                    </button>
+                </div>
             )}
 
 
@@ -65,7 +106,7 @@ function AdminProducts() {
 
 
             {/* Products */}
-            {!loading && products.length > 0 && (
+            {products.length > 0 && (
 
                 <div className="admin-products-table-container">
 
@@ -143,6 +184,20 @@ function AdminProducts() {
                 </div>
 
             )}
+
+            {loading && products.length > 0 && (
+                <p className="admin-products-message" role="status">
+                    Loading more products...
+                </p>
+            )}
+
+            {page?.last && products.length > 0 && !loading && (
+                <p className="admin-products-message">
+                    You've reached the end.
+                </p>
+            )}
+
+            <div ref={sentinelRef} className="admin-products-sentinel" />
 
         </main>
     );

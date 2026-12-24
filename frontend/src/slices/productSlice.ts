@@ -15,11 +15,15 @@ const initialState: ProductState = {
 
     products: [],
 
+    page: null,
+
     singleProduct: null,
 
     loading: false,
 
-    error: null
+    error: null,
+
+    currentFetchRequestId: null
 
 };
 
@@ -45,25 +49,62 @@ const productSlice = createSlice({
 
             .addCase(fetchProducts.fulfilled, (state, action) => {
 
-                state.products = action.payload;
+                if (action.meta.requestId !== state.currentFetchRequestId) {
+                    return;
+                }
+
+                // Page 0 starts a fresh list; later pages are appended (infinite scroll)
+
+                const pageNo = action.meta.arg?.pageNo ?? 0;
+
+                if (pageNo > 0) {
+
+                    state.products.push(...action.payload.content);
+
+                } else {
+
+                    state.products = action.payload.content;
+
+                }
+
+                state.page = action.payload;
 
                 state.loading = false;
 
+                state.currentFetchRequestId = null;
+
             })
 
-            .addCase(fetchProducts.pending, (state) => {
+            .addCase(fetchProducts.pending, (state, action) => {
 
                 state.loading = true;
 
                 state.error = null;
 
+                state.currentFetchRequestId = action.meta.requestId;
+
+                if ((action.meta.arg?.pageNo ?? 0) === 0) {
+                    state.products = [];
+                    state.page = null;
+                }
+
             })
 
-            .addCase(fetchProducts.rejected, (state) => {
+            .addCase(fetchProducts.rejected, (state, action) => {
 
-                state.error = "Something went wrong";
+                if (action.meta.requestId !== state.currentFetchRequestId) {
+                    return;
+                }
 
                 state.loading = false;
+
+                state.currentFetchRequestId = null;
+
+                if (action.meta.aborted) {
+                    return;
+                }
+
+                state.error = "Something went wrong";
 
             });
 

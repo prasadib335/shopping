@@ -24,9 +24,11 @@ export interface Product {
 export interface ProductState {
 
        products : Products[];
+       page : PageResponse<Products> | null;
        singleProduct : Product | null;
        loading : boolean;
        error : string  | null;
+       currentFetchRequestId: string | null;
 
 }
 
@@ -45,3 +47,16 @@ export interface UpdateProduct {
       originalPrice: number;
       
  }
+
+export interface PageResponse<T> {
+       content: T[];
+       totalElements: number;
+       totalPages: number;
+       number: number;
+       size: number;
+       first: boolean;
+       last: boolean;
+}
+
+export type ProductSortField = "productId" | "productName" | "sellingPrice";
+export type ProductSortDirection = "asc" | "desc";
