@@ -13,6 +13,22 @@ const initialState : CartState = {
         error : null
 };
 
+// Applies a quantity change locally: updates the item's quantity, subtotal and the cart total.
+// Quantity never drops below 1, matching the decrease button's disabled state.
+function adjustQuantity(state: CartState, productId: number, delta: number) {
+        const item = state.cart.items.find((i) => i.productId === productId);
+
+        if (!item) return;
+
+        const newQuantity = item.quantity + delta;
+
+        if (newQuantity < 1) return;
+
+        item.quantity = newQuantity;
+        item.subTotal = item.price * newQuantity;
+        state.cart.totalAmount += item.price * delta;
+}
+
 const cartSlice = createSlice({
           name : "cart",
           initialState,
@@ -32,20 +48,28 @@ const cartSlice = createSlice({
                        state.loading = false;
                 })
                 .addCase(fetchCart.pending,(state) => {
-                       state.loading = true;
+                       // Only show the full-page loader when there is nothing to display yet
+                       state.loading = state.cart.items.length === 0;
                 });
 
-                builder.addCase(addQuantity.fulfilled,(state) => {
+                // Optimistic update: change the quantity immediately, undo it if the API call fails.
+                // Matching items by productId keeps the reversal safe if the item was removed meanwhile.
+
+                builder.addCase(addQuantity.pending,(state, action) => {
+                        adjustQuantity(state, action.meta.arg.productId, 1);
                         state.error = null;
                 })
-                .addCase(addQuantity.rejected,(state) => {
+                .addCase(addQuantity.rejected,(state, action) => {
+                        adjustQuantity(state, action.meta.arg.productId, -1);
                         state.error = "something went wrong";
                 })
 
-                builder.addCase(removeQuantity.fulfilled,(state) => {
+                builder.addCase(removeQuantity.pending,(state, action) => {
+                        adjustQuantity(state, action.meta.arg.productId, -1);
                         state.error = null;
                 })
-                .addCase(removeQuantity.rejected,(state) => {
+                .addCase(removeQuantity.rejected,(state, action) => {
+                        adjustQuantity(state, action.meta.arg.productId, 1);
                         state.error = "something went wrong";
                 })
 

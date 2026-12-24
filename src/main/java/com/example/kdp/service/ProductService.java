@@ -1,6 +1,7 @@
 package com.example.kdp.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.kdp.dto.ProductDto;
 import com.example.kdp.dto.ProductRequestDto;
@@ -8,6 +9,10 @@ import com.example.kdp.dto.ProductResponseDto;
 import com.example.kdp.entity.Product;
 import com.example.kdp.exception.ProductNotFoundException;
 import com.example.kdp.repository.ProductRepo;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Page;
 
 import java.util.*;
 
@@ -29,23 +34,114 @@ public class ProductService {
                     );
         }
 
-        public List<ProductResponseDto> getProducts() {
-             List<Product> products = productrepo.findAll();
-             List<ProductResponseDto> productDtos = new ArrayList<>();
+     //    public List<ProductResponseDto> getProducts(@RequestParam int pageNo , @RequestParam int pageSize) {
+     //        // List<Product> products = productrepo.findAll();
 
-             for(Product product : products) {
-                    ProductResponseDto dto = new ProductResponseDto(
-                            product.getProductId(),
-                            product.getProductName(),
-                            product.getSellingPrice(),
-                            product.getCompanyName()
-                    );
+     //           List<Product> products = productrepo.findAll(PageRequest.of(pageNo, pageSize)).getContent();
 
-                    productDtos.add(dto);
-             }
+     //         List<ProductResponseDto> productDtos = new ArrayList<>();
 
-            return productDtos;
-        }
+     //         for(Product product : products) {
+     //                ProductResponseDto dto = new ProductResponseDto(
+     //                        product.getProductId(),
+     //                        product.getProductName(),
+     //                        product.getSellingPrice(),
+     //                        product.getCompanyName()
+     //                );
+
+     //                productDtos.add(dto);
+     //         }
+
+     //        return productDtos;
+     //    }
+
+
+     //    public Page<ProductResponseDto> getProducts(int pageNo, int pageSize) {
+     //           if (pageNo < 0 || pageSize < 1) {
+     //                throw new IllegalArgumentException("pageNo must be >= 0 and pageSize must be >= 1");
+     //           }
+     //           Pageable pageable = PageRequest.of(pageNo, pageSize, Sort.by("productId"));
+
+              
+
+               
+     //           return productrepo.findAll(pageable)
+     //                     .map(p -> new ProductResponseDto(p.getProductId(), p.getProductName(),
+     //                               p.getSellingPrice(), p.getCompanyName()));
+
+     //         }
+
+
+     // implemented pagination with sorting 
+
+     public Page<ProductResponseDto> getProducts(int pageNo, int pageSize, List<String> sortBy , String keyword, List<String> directions) {
+               // validate the pagination
+               
+               if(pageNo < 0 || pageSize < 1) {
+                    throw new IllegalArgumentException("pageNo must be >= 0 and pageSize must be >= 1");
+               }
+
+               String normalizedKeyword = keyword == null ? "" : keyword.trim();
+
+               // creating sorting instructions based on the provided sortBy and directions lists
+
+               Sort sort;
+
+               if(sortBy == null || sortBy.isEmpty()) {
+                       sort = Sort.unsorted();
+               } else {
+
+                     if(directions == null || directions.size() != sortBy.size()) {
+                          throw new IllegalArgumentException("directions list must have the same size as sortBy list"); 
+                     }
+
+                     List<Sort.Order> orders = new ArrayList<>();
+
+                     for(int i=0;i<sortBy.size();i++) {
+                            String field = sortBy.get(i);
+                            String direction = directions.get(i);
+
+                            Sort.Direction sortDirection = 
+                                         Sort.Direction.fromString(direction.toUpperCase());
+
+                            orders.add(new Sort.Order(sortDirection, field));
+                     }
+
+                     sort = Sort.by(orders);
+                     
+               }
+
+               // creating pagination with sorting
+
+               Pageable pageable = PageRequest.of(pageNo, pageSize, sort);
+
+               // search all products 
+
+               Page<Product> products;
+
+               if(normalizedKeyword.isEmpty()) {
+                    products = productrepo.findAll(pageable);
+               } else {
+                    products = 
+                        productrepo.findByProductNameContainingIgnoreCaseOrCompanyNameContainingIgnoreCase(
+                                normalizedKeyword,
+                                normalizedKeyword,
+                                pageable
+                        );
+               }
+
+               // fetching the products with pagination and sorting
+
+               return products.map(p -> new ProductResponseDto(
+                       p.getProductId(),
+                       p.getProductName(),
+                       p.getSellingPrice(),
+                       p.getCompanyName()
+               ));
+               
+            }
+
+     
 
         public void addProduct(ProductRequestDto dto) {
 

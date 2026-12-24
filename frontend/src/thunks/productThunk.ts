@@ -4,7 +4,10 @@ import type {
     Product,
     Products,
     CreateProduct,
-    UpdateProduct
+    UpdateProduct,
+    PageResponse,
+    ProductSortDirection,
+    ProductSortField
 } from "../types/Product";
 
 import {
@@ -15,19 +18,30 @@ import {
     deleteProductApi
 } from "../api/productApi";
 
+// fetch paginated products (defaults to page 0, size 10 in productApi)
 
 export const fetchProducts = createAsyncThunk<
-    Products[],
-    void
+     PageResponse<Products>,
+     {
+         pageNo?: number;
+         pageSize?: number;
+         sortBy?: ProductSortField;
+         direction?: ProductSortDirection;
+         keyword?: string;
+     } | undefined
 >(
     "product/fetchProducts",
-    async () => {
-
-        return await getProducts();
-
+    async (args = {}, { signal }) => {
+        return await getProducts(
+            args.pageNo,
+            args.pageSize,
+            args.sortBy,
+            args.direction,
+            args.keyword,
+            signal
+        );
     }
 );
-
 
 export const fetchProductById = createAsyncThunk<
     Product,

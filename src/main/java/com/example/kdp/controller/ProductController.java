@@ -1,12 +1,16 @@
 package com.example.kdp.controller;
 
 import java.util.List;
+import org.springframework.data.domain.Page;
 
 import org.springframework.web.bind.annotation.*;
 import com.example.kdp.dto.ProductResponseDto;
 import com.example.kdp.dto.ProductDto;
 import com.example.kdp.dto.ProductRequestDto;
 import com.example.kdp.service.ProductService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/products")
@@ -18,10 +22,26 @@ public class ProductController {
             this.productService = productService;
          }  
 
+         // @GetMapping
+         // public Page<ProductResponseDto> getProducts(@RequestParam(defaultValue = "0")  int pageNo , @RequestParam(defaultValue = "10") int pageSize) {
+         //       return productService.getProducts(pageNo, pageSize);
+         // }
+
+         // Getting products with pagination and sorting
+
          @GetMapping
-         public List<ProductResponseDto> getProducts() {
-               return productService.getProducts();
+         public Page<ProductResponseDto> getProducts(
+                 @RequestParam(defaultValue = "0") int pageNo,
+                 @RequestParam(defaultValue = "10") int pageSize,
+                 @RequestParam(defaultValue = "productId") List<String> sortBy,
+                 @RequestParam(defaultValue = "") String keyword,
+                 @RequestParam(defaultValue = "asc") List<String> directions) {
+             return productService.getProducts(pageNo, pageSize, sortBy, keyword, directions);
          }
+         public String getMethodName(@RequestParam String param) {
+             return new String();
+         }
+         
 
          @GetMapping("/{id}")
          public ProductDto getProduct(@PathVariable int id) {

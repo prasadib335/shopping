@@ -61,6 +61,31 @@
     background-color: #fee2e2;
     color: #b91c1c;
     border: 1px solid #fecaca;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.admin-products-error p {
+    margin: 0;
+}
+
+.admin-products-error button {
+    padding: 7px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    background-color: white;
+    color: #b91c1c;
+    cursor: pointer;
+}
+
+.admin-products-error button:hover {
+    background-color: #fff7f7;
+}
+
+.admin-products-sentinel {
+    height: 1px;
 }
 
 
@@ -204,4 +229,19 @@
     .admin-products table {
         min-width: 650px;
     }
+}
+
+.admin-products .admin-products-error button {
+    color: #b91c1c;
+    background-color: white;
+    border: 1px solid #fecaca;
+}
+
+.admin-products .admin-products-error button:hover {
+    background-color: #fff7f7;
+}
+
+.admin-products .admin-products-error button:focus-visible {
+    outline: 2px solid #b91c1c;
+    outline-offset: 2px;
 }
